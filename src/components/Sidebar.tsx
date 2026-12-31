@@ -1,12 +1,20 @@
+import {
+  LayoutDashboard,
+  Ticket,
+  BookOpen,
+  Settings,
+  ChartNoAxesColumn,
+} from "lucide-react";
+
 const navigationItems = [
-  "Dashboard",
-  "Tickets",
-  "Knowledge Base",
-  "Settings",
-  "Reports",
+  { label: "Dashboard", icon: LayoutDashboard },
+  { label: "Tickets", icon: Ticket },
+  { label: "Knowledge Base", icon: BookOpen },
+  { label: "Settings", icon: Settings },
+  { label: "Reports", icon: ChartNoAxesColumn },
 ] as const;
 
-export type Page = (typeof navigationItems)[number];
+export type Page = (typeof navigationItems)[number]["label"];
 
 interface SidebarProps {
   activePage: Page;
@@ -28,20 +36,21 @@ function Sidebar({ activePage, onNavigate }: SidebarProps) {
       <nav aria-label="Main navigation">
         <ul className="mt-10 space-y-2">
 
-          {navigationItems.map((item) => (
-            <li key={item}>
+          {navigationItems.map(({ label, icon: Icon }) => (
+            <li key={label}>
               <button
                 type="button"
-                onClick={() => onNavigate(item)}
-                aria-current={activePage === item ? "page" : undefined}
-                className={`w-full text-left px-4 py-3 rounded-lg
-                  transition-colors cursor-pointer ${
-                    activePage === item
+                onClick={() => onNavigate(label)}
+                aria-current={activePage === label ? "page" : undefined}
+                className={`w-full flex items-center gap-3 text-left
+                  px-4 py-3 rounded-lg transition-colors cursor-pointer ${
+                    activePage === label
                       ? "bg-[#5EEAD4]/10 text-[#5EEAD4]"
                       : "text-[#94A3B8] hover:bg-white/5"
                   }`}
               >
-                {item}
+                <Icon size={20} aria-hidden="true" />
+                {label}
               </button>
             </li>
           ))}

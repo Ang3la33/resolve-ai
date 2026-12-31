@@ -1,20 +1,27 @@
+import { useState } from "react";
+import Sidebar, { type Page } from "./components/Sidebar";
+
 function App() {
+  const [activePage, setActivePage] = useState<Page>("Dashboard");
+
   return (
-    <div className="min-h-screen bg-[#0B1220]
-                    flex items-center justify-center">
+    <div className="min-h-screen bg-[#0B1220] text-white flex flex-col md:flex-row">
+      <Sidebar
+        activePage={activePage}
+        onNavigate={setActivePage}
+      />
 
-      <div className="text-center">
+      <main className="flex-1 min-w-0 p-8">
+        <h2 className="text-3xl font-bold">
+          {activePage}
+        </h2>
 
-        <h1 className="text-5xl font-bold text-[#5EEAD4]">
-          ResolveAI
-        </h1>
-
-        <p className="mt-4 text-[#94A3B8]">
-          Intelligent Ticket Management System
+        <p className="mt-2 text-[#94A3B8]">
+          {activePage === "Dashboard"
+            ? "Welcome to your AI-powered support desk."
+            : `Manage your ${activePage.toLowerCase()} here.`}
         </p>
-
-      </div>
-
+      </main>
     </div>
   );
 }
